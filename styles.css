@@ -1,0 +1,396 @@
+/* Time Travelers - Fun Educational App for Kids */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #6c5ce7;
+    --secondary: #00cec9;
+    --accent: #fd79a8;
+    --warning: #fdcb6e;
+    --success: #00b894;
+    --background: #f8f9ff;
+    --card-bg: #ffffff;
+    --text-dark: #2d3436;
+    --text-light: #636e72;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f8f9ff 0%, #e8f4f8 100%);
+    min-height: 100vh;
+    color: var(--text-dark);
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, #a29bfe 100%);
+    color: white;
+    text-align: center;
+    padding: 2rem 1rem;
+    box-shadow: 0 4px 20px rgba(108, 92, 231, 0.3);
+}
+
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.tagline {
+    font-size: 1.3rem;
+    opacity: 0.95;
+    font-weight: 500;
+}
+
+/* Main content */
+main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* Controls section */
+.controls {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.big-button {
+    background: linear-gradient(135deg, var(--accent) 0%, #e84393 100%);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1.4rem;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(253, 121, 168, 0.4);
+    transition: all 0.3s ease;
+    margin-bottom: 1.5rem;
+    font-weight: bold;
+}
+
+.big-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 25px rgba(253, 121, 168, 0.5);
+}
+
+.big-button:active {
+    transform: scale(0.98);
+}
+
+/* Category filters */
+.category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.category-btn {
+    background: var(--card-bg);
+    border: 2px solid #dfe6e9;
+    padding: 0.6rem 1.2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.category-btn:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.category-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* Inventions grid */
+.inventions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem 0;
+}
+
+/* Invention cards */
+.invention-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.invention-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+}
+
+.invention-card:hover {
+    transform: translateY(-8px) rotate(1deg);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    border-color: var(--secondary);
+}
+
+.invention-card .emoji {
+    font-size: 3.5rem;
+    display: block;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.invention-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+    text-align: center;
+}
+
+.invention-card .year {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 0.8rem;
+}
+
+.invention-card .preview {
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    line-height: 1.5;
+    text-align: center;
+}
+
+.invention-card .click-hint {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* Featured invention modal */
+.featured {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.featured.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.featured-card {
+    background: var(--card-bg);
+    border-radius: 25px;
+    padding: 2rem;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: slideUp 0.4s ease;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: #dfe6e9;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    background: var(--accent);
+    color: white;
+}
+
+.mind-blown {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.mind-blown span {
+    font-size: 2rem;
+}
+
+.featured-card h2 {
+    font-size: 2rem;
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.invention-year {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+.before-section,
+.fun-facts,
+.think-about {
+    background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%);
+    border-radius: 15px;
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--secondary);
+}
+
+.before-section h3,
+.fun-facts h3,
+.think-about h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    color: var(--text-dark);
+}
+
+.before-section p,
+.think-about p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--text-dark);
+}
+
+.fun-facts ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.fun-facts li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.fun-facts li::before {
+    content: '⭐';
+    position: absolute;
+    left: 0;
+}
+
+.think-about {
+    border-left-color: var(--warning);
+    background: linear-gradient(135deg, #fffaf0 0%, #fff 100%);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+/* Category colors */
+.invention-card[data-category="bathroom"] { --card-accent: #74b9ff; }
+.invention-card[data-category="food"] { --card-accent: #ff7675; }
+.invention-card[data-category="health"] { --card-accent: #55efc4; }
+.invention-card[data-category="everyday"] { --card-accent: #ffeaa7; }
+.invention-card[data-category="technology"] { --card-accent: #a29bfe; }
+.invention-card[data-category="silly"] { --card-accent: #fd79a8; }
+
+.invention-card[data-category]::before {
+    background: var(--card-accent);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .tagline {
+        font-size: 1rem;
+    }
+
+    .big-button {
+        font-size: 1.1rem;
+        padding: 0.8rem 1.8rem;
+    }
+
+    .category-btn {
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+    }
+
+    .inventions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-card {
+        padding: 1.5rem;
+    }
+
+    .featured-card h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Fun animations for cards */
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-2deg); }
+    75% { transform: rotate(2deg); }
+}
+
+.invention-card:hover .emoji {
+    animation: wiggle 0.5s ease-in-out;
+}

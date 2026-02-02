@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Travelers: Life Before Inventions!</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🕰️ Time Travelers</h1>
+        <p class="tagline">Discover what life was like BEFORE amazing inventions!</p>
+    </header>
+
+    <main>
+        <section class="controls">
+            <button id="surprise-btn" class="big-button">🎲 Surprise Me!</button>
+
+            <div class="category-filters">
+                <button class="category-btn active" data-category="all">All</button>
+                <button class="category-btn" data-category="bathroom">🚽 Bathroom</button>
+                <button class="category-btn" data-category="food">🍕 Food</button>
+                <button class="category-btn" data-category="health">💊 Health</button>
+                <button class="category-btn" data-category="everyday">🎒 Everyday</button>
+                <button class="category-btn" data-category="technology">💡 Technology</button>
+                <button class="category-btn" data-category="silly">🤪 Silly Stuff</button>
+            </div>
+        </section>
+
+        <section id="featured-invention" class="featured hidden">
+            <div class="featured-card">
+                <button id="close-featured" class="close-btn">✕</button>
+                <div class="mind-blown">
+                    <span id="mind-blown-rating"></span>
+                </div>
+                <h2 id="featured-title"></h2>
+                <p class="invention-year" id="featured-year"></p>
+                <div class="before-section">
+                    <h3>🤯 Life BEFORE this invention:</h3>
+                    <p id="featured-before"></p>
+                </div>
+                <div class="fun-facts">
+                    <h3>🎉 Fun Facts:</h3>
+                    <ul id="featured-facts"></ul>
+                </div>
+                <div class="think-about">
+                    <h3>🤔 Think About It:</h3>
+                    <p id="featured-think"></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="inventions-grid" class="inventions-grid">
+            <!-- Cards will be inserted here by JavaScript -->
+        </section>
+    </main>
+
+    <footer>
+        <p>Made for curious kids who love to learn! 📚</p>
+    </footer>
+
+    <script src="inventions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
